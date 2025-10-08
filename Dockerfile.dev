@@ -1,0 +1,21 @@
+FROM node:18-alpine
+
+WORKDIR /app
+
+# Copy package files
+COPY package*.json ./
+
+# Install dependencies
+RUN npm install
+
+# Install nodemon for development
+RUN npm install -g nodemon
+
+# Copy source code
+COPY . .
+
+# Expose port (uses environment variable)
+EXPOSE 5000
+
+# Start development server with nodemon
+CMD ["nodemon", "server.js"]
